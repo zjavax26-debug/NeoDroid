@@ -1,24 +1,23 @@
-yaml
 name: Build Android APK
 
-on:
-  workflow_dispatch: # Permite ejecutarlo manualmente con un botón
+"on":
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout código
+      - name: Checkout codigo
         uses: actions/checkout@v4
 
-      - name: Configurar Java (JDK 17)
+      - name: Configurar Java 17
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
-          distribution: 'temurin'
+          java-version: "17"
+          distribution: "temurin"
 
-      - name: Dar permisos a Gradle
+      - name: Dar permisos a gradlew
         run: chmod +x gradlew
 
       - name: Compilar APK Debug
@@ -28,4 +27,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/*.apk
